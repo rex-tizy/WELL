@@ -1,4 +1,4 @@
-import { db } from "./firebase-config.js";
+import { db } from "./firebaseConfig.js";
 import { watchAuthAndUser } from "./auth.js";
 import {
   doc,
@@ -8,9 +8,9 @@ import {
   where,
   orderBy,
   limit
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-const POINT_TO_RP = 1; // Sesuaikan nilai konversi poin ke Rupiah
+const POINT_TO_RP = 1;
 
 function formatNumber(num) {
   return (Number(num) || 0).toLocaleString("id-ID");
@@ -64,7 +64,6 @@ watchAuthAndUser((user, initialUserData) => {
 
   if (nameEl) nameEl.textContent = initialUserData.nama || user.displayName || "Member";
 
-  // Pantau saldo poin user secara real-time
   const userRef = doc(db, "users", user.uid);
   onSnapshot(userRef, (snap) => {
     const data = snap.exists() ? snap.data() : initialUserData;
@@ -76,7 +75,6 @@ watchAuthAndUser((user, initialUserData) => {
     if (valueEl) valueEl.textContent = `Estimasi: Rp ${formatNumber(rp)}`;
   });
 
-  // Pantau riwayat poin user
   const historyQuery = query(
     collection(db, "riwayat_poin"),
     where("uid", "==", user.uid),

@@ -1,17 +1,17 @@
-import { auth, db } from "./firebase-config.js";
+import { auth, db } from "./firebaseConfig.js";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
   updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import {
   doc,
   setDoc,
   getDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 function showAlert(message, type = "error") {
   const box = document.getElementById("alertBox");
@@ -28,7 +28,6 @@ function showAlert(message, type = "error") {
   box.classList.remove("hidden");
 }
 
-// Tangani Register di index.html
 const registerForm = document.getElementById("registerForm");
 if (registerForm) {
   registerForm.addEventListener("submit", async (e) => {
@@ -63,7 +62,6 @@ if (registerForm) {
   });
 }
 
-// Tangani Login di index.html
 const loginForm = document.getElementById("loginForm");
 if (loginForm) {
   loginForm.addEventListener("submit", async (e) => {
@@ -88,7 +86,6 @@ if (loginForm) {
   });
 }
 
-// Tangani Logout di halaman mana pun yang punya tombol #btnLogout
 const logoutBtn = document.getElementById("btnLogout");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
@@ -97,7 +94,6 @@ if (logoutBtn) {
   });
 }
 
-// Helper proteksi halaman privat & ambil data user
 export function watchAuthAndUser(onReady) {
   onAuthStateChanged(auth, async (user) => {
     if (!user) {

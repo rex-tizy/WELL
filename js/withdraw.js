@@ -1,4 +1,4 @@
-import { db } from "./firebase-config.js";
+import { db } from "./firebaseConfig.js";
 import { watchAuthAndUser } from "./auth.js";
 import {
   doc,
@@ -11,7 +11,7 @@ import {
   limit,
   runTransaction,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 const POINT_TO_RP = 1; // Sesuaikan nilai konversi poin ke Rupiah
 const MIN_WITHDRAW_POINTS = 10000; // Minimal penarikan dalam poin

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurveyPoin - Masuk & Daftar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+    <!-- Judul -->
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-bold text-emerald-400">SurveyPoin</h1>
+      <p class="text-sm text-slate-400 mt-1">Isi survei, kumpulkan poin, tarik saldo.</p>
+    </div>
+
+    <!-- Tombol Ganti Mode -->
+    <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl mb-6 border border-slate-800">
+      <button id="tabLogin" type="button" onclick="switchTab('login')"
+        class="py-2 text-sm font-semibold rounded-lg bg-emerald-500 text-slate-950 transition">
+        Masuk
+      </button>
+      <button id="tabRegister" type="button" onclick="switchTab('register')"
+        class="py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition">
+        Daftar Akun
+      </button>
+    </div>
+
+    <!-- Pesan Notifikasi / Error -->
+    <div id="alertBox" class="hidden mb-4 p-3 rounded-lg text-xs font-medium"></div>
+
+    <!-- Form Login -->
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Email</label>
+        <input id="loginEmail" type="email" required placeholder="nama@email.com"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Password</label>
+        <input id="loginPassword" type="password" required placeholder="••••••••"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+      </div>
+      <button type="submit"
+        class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+        Masuk Sekarang
+      </button>
+    </form>
+
+    <!-- Form Register -->
+    <form id="registerForm" class="space-y-4 hidden">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Nama Lengkap</label>
+        <input id="regName" type="text" required placeholder="Nama kamu"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Email</label>
+        <input id="regEmail" type="email" required placeholder="nama@email.com"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Password (min. 6 karakter)</label>
+        <input id="regPassword" type="password" minlength="6" required placeholder="Minimal 6 karakter"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+      </div>
+      <button type="submit"
+        class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+        Buat Akun Gratis
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function switchTab(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const alertBox = document.getElementById('alertBox');
+
+      alertBox.classList.add('hidden');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabLogin.className = 'py-2 text-sm font-semibold rounded-lg bg-emerald-500 text-slate-950 transition';
+        tabRegister.className = 'py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition';
+      } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabRegister.className = 'py-2 text-sm font-semibold rounded-lg bg-emerald-500 text-slate-950 transition';
+        tabLogin.className = 'py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarik Saldo - SurveyPoin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-20 bg-slate-900/90 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <a href="dashboard.html" class="text-lg font-bold text-emerald-400">SurveyPoin</a>
+      <div class="flex items-center gap-2">
+        <a href="dashboard.html"
+          class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+          Dashboard
+        </a>
+        <button id="btnLogout" type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs font-medium transition">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4 space-y-5">
+
+    <!-- Ringkasan Saldo -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-xs text-slate-400">Saldo Tersedia</span>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="wdAvailablePoints" class="text-3xl font-bold text-emerald-400">0</span>
+          <span class="text-xs text-slate-400">Poin</span>
+        </div>
+        <p id="wdEstimatedRp" class="text-xs text-slate-500 mt-1">Setara: Rp 0</p>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-400">
+        <div>Kurs: <span class="text-white font-semibold">1 Poin = Rp 1</span></div>
+        <div class="mt-0.5">Min. WD: <span class="text-emerald-400 font-semibold">10.000 Poin</span></div>
+      </div>
+    </section>
+
+    <!-- Form Penarikan -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+      <h1 class="text-base font-semibold text-white mb-4">Ajukan Penarikan Saldo</h1>
+
+      <div id="wdAlert" class="hidden mb-4 p-3 rounded-lg text-xs font-medium"></div>
+
+      <form id="withdrawForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Metode Pencairan</label>
+            <select id="wdMethod" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500">
+              <option value="DANA">DANA</option>
+              <option value="GoPay">GoPay</option>
+              <option value="OVO">OVO</option>
+              <option value="ShopeePay">ShopeePay</option>
+              <option value="Bank Transfer">Transfer Bank</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Nomor E-Wallet / Rekening</label>
+            <input id="wdAccount" type="text" required placeholder="Contoh: 081234567890"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Nama Pemilik Akun</label>
+            <input id="wdHolderName" type="text" required placeholder="Sesuai nama akun tujuan"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Jumlah Poin Ditarik</label>
+            <input id="wdPointsInput" type="number" min="10000" step="100" required placeholder="Minimal 10000"
+              oninput="updateWithdrawPreview()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+            <p id="wdPreviewText" class="text-[11px] text-emerald-400 mt-1">Nominal diterima: Rp 0</p>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold transition">
+          Kirim Permintaan WD
+        </button>
+      </form>
+    </section>
+
+    <!-- Riwayat Penarikan -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+      <h2 class="text-sm font-semibold text-white mb-3">Riwayat Penarikan</h2>
+      <div id="wdHistory" class="space-y-2.5 text-xs text-slate-400">
+        <p class="text-center py-4 text-slate-500">Belum ada riwayat penarikan saldo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const POINT_TO_RP = 1; // Ubah sesuai nilai tukar poin kamu
+
+    function updateWithdrawPreview() {
+      const pts = parseInt(document.getElementById('wdPointsInput').value, 10) || 0;
+      const rp = pts * POINT_TO_RP;
+      document.getElementById('wdPreviewText').textContent =
+        `Nominal diterima: Rp ${rp.toLocaleString('id-ID')}`;
+    }
+  </script>
+</body>
+</html>
